@@ -1,0 +1,133 @@
+{
+  "dataset": "Food-101 (10-class subset), Kaggle copy hari31416/food-101",
+  "split": "own stratified 70/15/15 of all 1,000 images per class",
+  "split_sizes": {
+    "train": 7000,
+    "val": 1500,
+    "test": 1500
+  },
+  "classes": [
+    "chocolate_cake",
+    "donuts",
+    "french_fries",
+    "fried_rice",
+    "hamburger",
+    "ice_cream",
+    "pizza",
+    "ramen",
+    "steak",
+    "sushi"
+  ],
+  "model": "MobileNetV2, ImageNet weights (SHA256 verified against torchvision b0353104)",
+  "augmentation": "RandomResizedCrop(0.7-1.0), HorizontalFlip, ColorJitter(0.2)",
+  "settings": {
+    "A_feature_extraction": "backbone frozen; head Adam lr=1e-3",
+    "B_partial_finetune": "features[14:] + head; Adam lr 1e-4 / 1e-3"
+  },
+  "epochs": 5,
+  "batch_size": 64,
+  "seed": 42,
+  "hardware": "cpu",
+  "experiments": {
+    "A_feature_extraction": {
+      "best_val_acc": 0.858,
+      "test_acc": 0.8687,
+      "test_macro_precision": 0.8726,
+      "test_macro_recall": 0.8687,
+      "test_macro_f1": 0.8688,
+      "trainable_params": 12810,
+      "train_time_min": 43.1
+    },
+    "B_partial_finetune": {
+      "best_val_acc": 0.9033,
+      "test_acc": 0.9153,
+      "test_macro_precision": 0.9159,
+      "test_macro_recall": 0.9153,
+      "test_macro_f1": 0.9153,
+      "trainable_params": 1694154,
+      "train_time_min": 36.5
+    }
+  },
+  "final_model": "B_partial_finetune",
+  "final_test_per_class": {
+    "chocolate_cake": {
+      "precision": 0.905,
+      "recall": 0.893,
+      "f1-score": 0.899
+    },
+    "donuts": {
+      "precision": 0.918,
+      "recall": 0.893,
+      "f1-score": 0.905
+    },
+    "french_fries": {
+      "precision": 0.973,
+      "recall": 0.96,
+      "f1-score": 0.966
+    },
+    "fried_rice": {
+      "precision": 0.937,
+      "recall": 0.893,
+      "f1-score": 0.915
+    },
+    "hamburger": {
+      "precision": 0.911,
+      "recall": 0.96,
+      "f1-score": 0.935
+    },
+    "ice_cream": {
+      "precision": 0.831,
+      "recall": 0.887,
+      "f1-score": 0.858
+    },
+    "pizza": {
+      "precision": 0.953,
+      "recall": 0.947,
+      "f1-score": 0.95
+    },
+    "ramen": {
+      "precision": 0.93,
+      "recall": 0.98,
+      "f1-score": 0.955
+    },
+    "steak": {
+      "precision": 0.91,
+      "recall": 0.88,
+      "f1-score": 0.895
+    },
+    "sushi": {
+      "precision": 0.89,
+      "recall": 0.86,
+      "f1-score": 0.875
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "sushi",
+      "pred": "ice_cream",
+      "count": 8
+    },
+    {
+      "true": "donuts",
+      "pred": "ice_cream",
+      "count": 8
+    },
+    {
+      "true": "chocolate_cake",
+      "pred": "ice_cream",
+      "count": 6
+    },
+    {
+      "true": "steak",
+      "pred": "sushi",
+      "count": 4
+    },
+    {
+      "true": "ice_cream",
+      "pred": "donuts",
+      "count": 4
+    }
+  ],
+  "model_size_mb": 9.2,
+  "cpu_inference_ms": 23.8
+}
